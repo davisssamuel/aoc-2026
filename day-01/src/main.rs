@@ -1,16 +1,24 @@
 use std::collections::HashMap;
-use std::fs::File;
-use std::io::{BufRead, BufReader};
+use std::io::{self};
 
-fn main() {
-    let file = File::open("input/p1.txt").unwrap();
-    let reader = BufReader::new(file);
+use util::read_lines;
 
-    let mut ids: HashMap<String, u32> = HashMap::new();
+fn main() -> io::Result<()> {
+    let lines = read_lines("input/day_01.txt")?;
 
-    for line in reader.lines() {
-        let line = line.unwrap();
-        *ids.entry(line).or_insert(0) += 1;
+    let result = part_one(&lines);
+    println!("Part 1: {result}");
+    // let result = _part_two(&lines);
+    // println!("Part 2: {result}");
+
+    Ok(())
+}
+
+fn part_one(lines: &[String]) -> u32 {
+    let mut ids = HashMap::new();
+
+    for line in lines {
+        *ids.entry(line.as_str()).or_insert(1) += 1;
     }
 
     let mut sorted: Vec<_> = ids.iter().collect();
@@ -22,5 +30,9 @@ fn main() {
         result *= k.trim().parse::<u32>().unwrap();
     }
 
-    println!("Answer: {result}");
+    result
+}
+
+fn _part_two(_lines: &[String]) -> u32 {
+    todo!()
 }

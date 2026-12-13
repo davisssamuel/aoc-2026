@@ -1,5 +1,9 @@
 [workspace]
 resolver = "2"
 members = [
-	"day-01"
+	"day-01",
+    "util",
 ]
+
+[workspace.dependencies]
+util = { path = "util" }
