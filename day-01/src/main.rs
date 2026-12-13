@@ -5,7 +5,6 @@ use util::read_lines;
 
 fn main() -> io::Result<()> {
     let lines = read_lines("input/day_01.txt")?;
-
     let mut ids = HashMap::new();
 
     for line in lines {
@@ -20,6 +19,7 @@ fn main() -> io::Result<()> {
         })
         .collect();
 
+    // Sort on value instead of key to order by most frequent
     sorted.sort_by_key(|&(_k, v)| v);
 
     let part_one: u32 = sorted.iter().rev().take(3).map(|(k, _v)| k).product();
