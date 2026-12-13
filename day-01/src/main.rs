@@ -6,33 +6,27 @@ use util::read_lines;
 fn main() -> io::Result<()> {
     let lines = read_lines("input/day_01.txt")?;
 
-    let result = part_one(&lines);
-    println!("Part 1: {result}");
-    // let result = _part_two(&lines);
-    // println!("Part 2: {result}");
-
-    Ok(())
-}
-
-fn part_one(lines: &[String]) -> u32 {
     let mut ids = HashMap::new();
 
     for line in lines {
-        *ids.entry(line.as_str()).or_insert(1) += 1;
+        *ids.entry(line).or_insert(1) += 1;
     }
 
-    let mut sorted: Vec<_> = ids.iter().collect();
+    let mut sorted: Vec<(u32, u32)> = ids
+        .iter()
+        .filter_map(|(k, &v)| {
+            let id = k.trim().parse::<u32>().ok()?;
+            Some((id, v))
+        })
+        .collect();
+
     sorted.sort_by_key(|&(_k, v)| v);
 
-    let mut result = 1;
-    for (k, v) in sorted.iter().rev().take(3) {
-        println!("{k}: {v}");
-        result *= k.trim().parse::<u32>().unwrap();
-    }
+    let part_one: u32 = sorted.iter().rev().take(3).map(|(k, _v)| k).product();
+    println!("Part 1: {part_one}");
 
-    result
-}
+    let part_two: u32 = sorted.iter().take(3).map(|(k, _v)| k).product();
+    println!("Part 2: {part_two}");
 
-fn _part_two(_lines: &[String]) -> u32 {
-    todo!()
+    Ok(())
 }
